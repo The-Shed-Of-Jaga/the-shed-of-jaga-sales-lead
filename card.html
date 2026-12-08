@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101457">
+  <meta name="description" content="Jagadish T — Android app developer at The Shed of Jaga. Get in touch to build your next app.">
+  <meta property="og:title" content="Jagadish T | The Shed of Jaga">
+  <meta property="og:description" content="Android app development by The Shed of Jaga. Let’s build something useful.">
+  <meta property="og:image" content="https://the-shed-of-jaga.github.io/the-shed-of-jaga-sales-lead/the-shed-of-jaga-logo.png">
+  <meta property="og:type" content="website">
+  <title>Jagadish T | The Shed of Jaga</title>
+  <link rel="icon" type="image/png" href="the-shed-of-jaga-logo.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --navy: #101457;
+      --indigo: #262b8f;
+      --orange: #f78109;
+      --cream: #f5f4fc;
+      --muted: #c9cbe8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 28px 18px;
+      display: grid;
+      place-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 12% 15%, rgba(247,129,9,.22), transparent 34%),
+        radial-gradient(ellipse at 90% 85%, rgba(112,18,112,.3), transparent 36%),
+        linear-gradient(145deg, #090c36, var(--navy) 55%, #1a1e7c);
+    }
+    .card {
+      position: relative;
+      width: min(100%, 430px);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 28px;
+      padding: 30px;
+      background: linear-gradient(150deg, rgba(255,255,255,.12), rgba(255,255,255,.055));
+      box-shadow: 0 28px 90px rgba(0,0,0,.4);
+      backdrop-filter: blur(16px);
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      right: -115px;
+      top: 115px;
+      border: 1px solid rgba(247,129,9,.3);
+      border-radius: 50%;
+      box-shadow: 0 0 0 22px rgba(247,129,9,.035), 0 0 0 44px rgba(247,129,9,.025);
+      pointer-events: none;
+    }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .brand img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      padding: 5px;
+      border-radius: 15px;
+      background: #fff;
+    }
+    .brand-name { font-weight: 800; font-size: 15px; letter-spacing: .01em; }
+    .brand-label { margin-top: 3px; color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .rule { height: 1px; margin: 26px 0; background: rgba(255,255,255,.14); }
+    .eyebrow { color: #ffb25d; font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 10px 0 3px; font-size: clamp(36px, 10vw, 48px); line-height: 1.05; letter-spacing: -.045em; }
+    .role { color: var(--muted); font-size: 16px; }
+    .pitch { max-width: 34ch; margin: 20px 0 23px; color: #e0e1f3; font-size: 14px; line-height: 1.65; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .action {
+      min-height: 49px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 10px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 13px;
+      color: var(--cream);
+      background: rgba(255,255,255,.07);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .action:hover { transform: translateY(-2px); background: rgba(255,255,255,.13); border-color: rgba(255,255,255,.4); }
+    .action.primary { grid-column: 1 / -1; color: #211444; background: var(--orange); border-color: var(--orange); }
+    .action.primary:hover { background: #ff9a2c; }
+    .icon { font-size: 17px; line-height: 1; }
+    .foot { margin: 24px 0 0; color: #aeb1d8; font-size: 11px; text-align: center; }
+    .toast { min-height: 18px; margin-top: 9px; color: #ffd49f; font-size: 12px; text-align: center; }
+    @media (max-width: 360px) { .card { padding: 23px; } .action { font-size: 12px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">
+      <img src="the-shed-of-jaga-logo.png" alt="The Shed of Jaga logo">
+      <div>
+        <div class="brand-name">The Shed of Jaga</div>
+        <div class="brand-label">Android app development</div>
+      </div>
+    </div>
+
+    <div class="rule"></div>
+
+    <div class="eyebrow">Let’s build something useful</div>
+    <h1>Jagadish T</h1>
+    <div class="role">Android App Developer</div>
+    <p class="pitch">Thoughtful Android apps, built to make everyday work simpler. Get in touch to talk about your next idea.</p>
+
+    <div class="actions">
+      <a class="action primary" href="https://wa.me/919094946779" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">◉</span> Chat on WhatsApp
+      </a>
+      <a class="action" href="tel:+919094946779"><span class="icon" aria-hidden="true">☎</span> Call</a>
+      <a class="action" href="mailto:jagadishthangavel@gmail.com"><span class="icon" aria-hidden="true">✉</span> Email</a>
+      <a class="action" href="https://the-shed-of-jaga.github.io/the-shed-of-jaga-sales-lead/" target="_blank" rel="noopener"><span class="icon" aria-hidden="true">⌂</span> Website</a>
+      <button class="action" id="saveContact" type="button"><span class="icon" aria-hidden="true">＋</span> Save contact</button>
+      <button class="action" id="shareCard" type="button"><span class="icon" aria-hidden="true">↗</span> Share card</button>
+    </div>
+    <div class="toast" id="status" role="status" aria-live="polite"></div>
+    <p class="foot">The Shed of Jaga · Practical apps, made with care</p>
+  </main>
+
+  <script>
+    const status = document.getElementById('status');
+    const contact = [
+      'BEGIN:VCARD', 'VERSION:3.0', 'N:T;Jagadish;;;', 'FN:Jagadish T',
+      'ORG:The Shed of Jaga', 'TITLE:Android App Developer',
+      'TEL;TYPE=CELL:+919094946779', 'EMAIL:jagadishthangavel@gmail.com',
+      'URL:https://the-shed-of-jaga.github.io/the-shed-of-jaga-sales-lead/',
+      'END:VCARD'
+    ].join('\r\n');
+
+    document.getElementById('saveContact').addEventListener('click', () => {
+      const file = new Blob([contact], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Jagadish-T-The-Shed-of-Jaga.vcf';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      status.textContent = 'Contact card downloaded. Open it to save the contact.';
+    });
+
+    document.getElementById('shareCard').addEventListener('click', async () => {
+      const shareData = {
+        title: 'Jagadish T | The Shed of Jaga',
+        text: 'Android app development by The Shed of Jaga. Get in touch with Jagadish T.',
+        url: window.location.href
+      };
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(window.location.href);
+          status.textContent = 'Card link copied to clipboard.';
+        } else {
+          status.textContent = 'Copy this page URL to share the card.';
+        }
+      } catch (error) {
+        if (error.name !== 'AbortError') status.textContent = 'Unable to share right now. Copy this page URL instead.';
+      }
+    });
+  </script>
+</body>
+</html>
