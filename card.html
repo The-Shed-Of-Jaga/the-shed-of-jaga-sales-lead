@@ -78,7 +78,7 @@
       display: block;
       flex: 0 1 auto;
       width: min(100%, 250px);
-      height: 160px;
+      height: 157px;
       max-width: 100%;
       object-fit: contain;
       object-position: center;
@@ -124,12 +124,15 @@
     .action:nth-child(4) .icon { color: var(--teal); }
     .action:nth-child(5) .icon { color: var(--purple); }
     .action:nth-child(6) .icon { color: var(--indigo-mid); }
+    .action.linkedin { color: #0a66c2; border-color: rgba(10,102,194,.22); }
+    .action.linkedin .icon { color: #0a66c2; font-weight: 800; }
+    .action.linkedin:hover { border-color: #0a66c2; background: #f3f8fd; }
     .foot { margin: 20px 0 0; color: var(--muted); font-size: 11px; font-weight: 600; text-align: center; }
     .toast { min-height: 18px; margin-top: 9px; color: var(--purple); font-size: 12px; text-align: center; }
     @media (max-width: 360px) {
       .card-inner { padding: 22px; }
       .logo-showcase { height: 118px; }
-      .logo-showcase img { width: min(100%, 220px); height: 160px; }
+      .logo-showcase img { width: min(100%, 220px); height: 157px; }
       .action { font-size: 12px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
@@ -159,6 +162,9 @@
         <a class="action" href="https://the-shed-of-jaga.github.io/the-shed-of-jaga-sales-lead/" target="_blank" rel="noopener"><span class="icon" aria-hidden="true">⌂</span> Website</a>
         <button class="action" id="saveContact" type="button"><span class="icon" aria-hidden="true">＋</span> Save contact</button>
         <button class="action" id="shareCard" type="button"><span class="icon" aria-hidden="true">↗</span> Share card</button>
+        <a class="action linkedin" href="https://www.linkedin.com/company/the-shed-of-jaga" target="_blank" rel="noopener" aria-label="Follow The Shed of Jaga on LinkedIn">
+          <span class="icon" aria-hidden="true">in</span> Follow on LinkedIn
+        </a>
       </div>
       <div class="toast" id="status" role="status" aria-live="polite"></div>
       <p class="foot">The Shed of Jaga · Practical apps, made with care</p>
