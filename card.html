@@ -89,6 +89,7 @@
     .role { display: inline-flex; align-items: center; gap: 7px; color: var(--teal); font-size: 15px; font-weight: 700; }
     .role::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px rgba(247,129,9,.13); }
     .pitch { max-width: 35ch; margin: 17px 0 21px; color: #555979; font-size: 14px; line-height: 1.7; }
+    .pitch-accent { display: block; color: var(--orange); font-weight: 750; }
     .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .action {
       min-height: 48px;
@@ -151,7 +152,7 @@
       <div class="eyebrow">Let's Digitize Your Business</div>
       <h1>Jagadish T</h1>
       <div class="role">Android App Developer</div>
-      <p class="pitch">Thoughtful Android apps, built to make everyday work simpler. Get in touch to talk about your next idea.</p>
+      <p class="pitch">Thoughtful Android apps, built to make everyday work simpler.<span class="pitch-accent">Get in touch to talk about your next idea.</span></p>
 
       <div class="actions">
         <a class="action primary" href="https://wa.me/919094946779" target="_blank" rel="noopener">
@@ -167,7 +168,7 @@
         </a>
       </div>
       <div class="toast" id="status" role="status" aria-live="polite"></div>
-      <p class="foot">The Shed of Jaga · Practical apps, made with care</p>
+      <p class="foot">Simplifying Business Through Technology.</p>
     </div>
   </main>
 
