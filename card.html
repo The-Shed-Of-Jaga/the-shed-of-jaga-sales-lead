@@ -66,16 +66,20 @@
     }
     .logo-showcase, .rule, .eyebrow, h1, .role, .pitch, .actions, .toast, .foot { position: relative; z-index: 1; }
     .logo-showcase {
-      height: 154px;
-      display: grid;
-      place-items: center;
+      height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
       padding: 0;
       background: transparent;
     }
     .logo-showcase img {
       display: block;
-      width: 100%;
-      height: 100%;
+      flex: 0 1 auto;
+      width: min(100%, 250px);
+      height: 110px;
+      max-width: 100%;
       object-fit: contain;
       object-position: center;
     }
@@ -124,7 +128,8 @@
     .toast { min-height: 18px; margin-top: 9px; color: var(--purple); font-size: 12px; text-align: center; }
     @media (max-width: 360px) {
       .card-inner { padding: 22px; }
-      .logo-showcase { height: 132px; }
+      .logo-showcase { height: 118px; }
+      .logo-showcase img { width: min(100%, 220px); height: 100px; }
       .action { font-size: 12px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
