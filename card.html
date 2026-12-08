@@ -13,12 +13,15 @@
   <link rel="icon" type="image/png" href="the-shed-of-jaga-logo.png">
   <style>
     :root {
-      color-scheme: dark;
-      --navy: #101457;
-      --indigo: #262b8f;
+      color-scheme: light;
+      --indigo: #101457;
+      --indigo-mid: #262b8f;
+      --teal: #477571;
       --orange: #f78109;
+      --purple: #701270;
+      --rose: #eb116e;
       --cream: #f5f4fc;
-      --muted: #c9cbe8;
+      --muted: #6b6f9e;
     }
     * { box-sizing: border-box; }
     body {
@@ -28,110 +31,150 @@
       display: grid;
       place-items: center;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: var(--cream);
+      color: var(--indigo);
       background:
-        radial-gradient(ellipse at 12% 15%, rgba(247,129,9,.22), transparent 34%),
-        radial-gradient(ellipse at 90% 85%, rgba(112,18,112,.3), transparent 36%),
-        linear-gradient(145deg, #090c36, var(--navy) 55%, #1a1e7c);
+        radial-gradient(ellipse at 9% 12%, rgba(235,17,110,.12), transparent 28%),
+        radial-gradient(ellipse at 92% 84%, rgba(71,117,113,.16), transparent 30%),
+        var(--cream);
     }
     .card {
       position: relative;
-      width: min(100%, 430px);
+      width: min(100%, 440px);
       overflow: hidden;
-      border: 1px solid rgba(255,255,255,.17);
+      border: 1px solid rgba(16,20,87,.09);
       border-radius: 28px;
-      padding: 30px;
-      background: linear-gradient(150deg, rgba(255,255,255,.12), rgba(255,255,255,.055));
-      box-shadow: 0 28px 90px rgba(0,0,0,.4);
-      backdrop-filter: blur(16px);
+      background: #fff;
+      box-shadow: 0 24px 70px rgba(16,20,87,.17);
     }
-    .card::before {
+    .color-band {
+      height: 12px;
+      background: linear-gradient(100deg, var(--rose), var(--purple) 25%, var(--indigo) 50%, var(--teal) 73%, var(--orange));
+    }
+    .card-inner { position: relative; padding: 26px 30px 25px; }
+    .card-inner::after {
       content: "";
       position: absolute;
-      width: 210px;
-      height: 210px;
-      right: -115px;
-      top: 115px;
-      border: 1px solid rgba(247,129,9,.3);
+      z-index: 0;
+      width: 185px;
+      height: 185px;
+      right: -100px;
+      top: 220px;
+      border: 1px solid rgba(247,129,9,.22);
       border-radius: 50%;
-      box-shadow: 0 0 0 22px rgba(247,129,9,.035), 0 0 0 44px rgba(247,129,9,.025);
+      box-shadow: 0 0 0 19px rgba(247,129,9,.045), 0 0 0 39px rgba(235,17,110,.035);
       pointer-events: none;
     }
-    .brand { display: flex; align-items: center; gap: 13px; }
-    .brand img {
-      width: 58px;
-      height: 58px;
-      object-fit: contain;
-      padding: 5px;
-      border-radius: 15px;
-      background: #fff;
+    .logo-showcase, .brand-name, .brand-label, .rule, .eyebrow, h1, .role, .pitch, .actions, .toast, .foot { position: relative; z-index: 1; }
+    .logo-showcase {
+      min-height: 154px;
+      display: grid;
+      place-items: center;
+      padding: 12px 18px;
+      border: 1px solid rgba(16,20,87,.07);
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fff 0%, #fbfaff 65%, #fff8f1 100%);
     }
-    .brand-name { font-weight: 800; font-size: 15px; letter-spacing: .01em; }
-    .brand-label { margin-top: 3px; color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
-    .rule { height: 1px; margin: 26px 0; background: rgba(255,255,255,.14); }
-    .eyebrow { color: #ffb25d; font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
-    h1 { margin: 10px 0 3px; font-size: clamp(36px, 10vw, 48px); line-height: 1.05; letter-spacing: -.045em; }
-    .role { color: var(--muted); font-size: 16px; }
-    .pitch { max-width: 34ch; margin: 20px 0 23px; color: #e0e1f3; font-size: 14px; line-height: 1.65; }
+    .logo-showcase img {
+      display: block;
+      width: min(100%, 290px);
+      height: 132px;
+      object-fit: contain;
+      object-position: center;
+    }
+    .brand-name {
+      margin-top: 15px;
+      font-weight: 850;
+      font-size: 19px;
+      letter-spacing: .01em;
+      text-align: center;
+      background: linear-gradient(100deg, var(--rose), var(--purple) 30%, var(--indigo) 55%, var(--teal) 78%, var(--orange));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .brand-label { margin-top: 4px; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; text-align: center; }
+    .rule { height: 1px; margin: 21px 0; background: linear-gradient(90deg, rgba(235,17,110,.35), rgba(16,20,87,.10), rgba(247,129,9,.32)); }
+    .eyebrow { color: var(--purple); font-size: 11px; font-weight: 850; letter-spacing: .17em; text-transform: uppercase; }
+    h1 { margin: 9px 0 3px; font-size: clamp(36px, 10vw, 48px); line-height: 1.04; letter-spacing: -.05em; color: var(--indigo); }
+    .role { display: inline-flex; align-items: center; gap: 7px; color: var(--teal); font-size: 15px; font-weight: 700; }
+    .role::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px rgba(247,129,9,.13); }
+    .pitch { max-width: 35ch; margin: 17px 0 21px; color: #555979; font-size: 14px; line-height: 1.7; }
     .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .action {
-      min-height: 49px;
+      min-height: 48px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 10px;
-      border: 1px solid rgba(255,255,255,.2);
+      padding: 11px 9px;
+      border: 1px solid rgba(16,20,87,.13);
       border-radius: 13px;
-      color: var(--cream);
-      background: rgba(255,255,255,.07);
+      color: var(--indigo);
+      background: #fff;
       font: inherit;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 750;
       text-align: center;
       text-decoration: none;
       cursor: pointer;
-      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
     }
-    .action:hover { transform: translateY(-2px); background: rgba(255,255,255,.13); border-color: rgba(255,255,255,.4); }
-    .action.primary { grid-column: 1 / -1; color: #211444; background: var(--orange); border-color: var(--orange); }
-    .action.primary:hover { background: #ff9a2c; }
+    .action:hover { transform: translateY(-2px); border-color: rgba(112,18,112,.35); box-shadow: 0 7px 18px rgba(16,20,87,.09); }
+    .action.primary {
+      grid-column: 1 / -1;
+      color: #fff;
+      border-color: transparent;
+      background: linear-gradient(100deg, #1a9c5a, #25d366);
+      box-shadow: 0 7px 18px rgba(37,211,102,.2);
+    }
+    .action.primary:hover { background: linear-gradient(100deg, #16864d, #20bd5b); }
     .icon { font-size: 17px; line-height: 1; }
-    .foot { margin: 24px 0 0; color: #aeb1d8; font-size: 11px; text-align: center; }
-    .toast { min-height: 18px; margin-top: 9px; color: #ffd49f; font-size: 12px; text-align: center; }
-    @media (max-width: 360px) { .card { padding: 23px; } .action { font-size: 12px; } }
+    .action:nth-child(2) .icon { color: var(--orange); }
+    .action:nth-child(3) .icon { color: var(--rose); }
+    .action:nth-child(4) .icon { color: var(--teal); }
+    .action:nth-child(5) .icon { color: var(--purple); }
+    .action:nth-child(6) .icon { color: var(--indigo-mid); }
+    .foot { margin: 20px 0 0; color: var(--muted); font-size: 11px; font-weight: 600; text-align: center; }
+    .toast { min-height: 18px; margin-top: 9px; color: var(--purple); font-size: 12px; text-align: center; }
+    @media (max-width: 360px) {
+      .card-inner { padding: 22px; }
+      .logo-showcase { min-height: 132px; padding: 10px 14px; }
+      .logo-showcase img { height: 110px; }
+      .action { font-size: 12px; }
+    }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
   </style>
 </head>
 <body>
   <main class="card">
-    <div class="brand">
-      <img src="the-shed-of-jaga-logo.png" alt="The Shed of Jaga logo">
-      <div>
-        <div class="brand-name">The Shed of Jaga</div>
-        <div class="brand-label">Android app development</div>
+    <div class="color-band" aria-hidden="true"></div>
+    <div class="card-inner">
+      <div class="logo-showcase">
+        <img src="the-shed-of-jaga-logo.png" alt="The Shed of Jaga logo">
       </div>
+      <div class="brand-name">The Shed of Jaga</div>
+      <div class="brand-label">Android app development</div>
+
+      <div class="rule"></div>
+
+      <div class="eyebrow">Let’s build something useful</div>
+      <h1>Jagadish T</h1>
+      <div class="role">Android App Developer</div>
+      <p class="pitch">Thoughtful Android apps, built to make everyday work simpler. Get in touch to talk about your next idea.</p>
+
+      <div class="actions">
+        <a class="action primary" href="https://wa.me/919094946779" target="_blank" rel="noopener">
+          <span class="icon" aria-hidden="true">◉</span> Chat on WhatsApp
+        </a>
+        <a class="action" href="tel:+919094946779"><span class="icon" aria-hidden="true">☎</span> Call</a>
+        <a class="action" href="mailto:jagadishthangavel@gmail.com"><span class="icon" aria-hidden="true">✉</span> Email</a>
+        <a class="action" href="https://the-shed-of-jaga.github.io/the-shed-of-jaga-sales-lead/" target="_blank" rel="noopener"><span class="icon" aria-hidden="true">⌂</span> Website</a>
+        <button class="action" id="saveContact" type="button"><span class="icon" aria-hidden="true">＋</span> Save contact</button>
+        <button class="action" id="shareCard" type="button"><span class="icon" aria-hidden="true">↗</span> Share card</button>
+      </div>
+      <div class="toast" id="status" role="status" aria-live="polite"></div>
+      <p class="foot">The Shed of Jaga · Practical apps, made with care</p>
     </div>
-
-    <div class="rule"></div>
-
-    <div class="eyebrow">Let’s build something useful</div>
-    <h1>Jagadish T</h1>
-    <div class="role">Android App Developer</div>
-    <p class="pitch">Thoughtful Android apps, built to make everyday work simpler. Get in touch to talk about your next idea.</p>
-
-    <div class="actions">
-      <a class="action primary" href="https://wa.me/919094946779" target="_blank" rel="noopener">
-        <span class="icon" aria-hidden="true">◉</span> Chat on WhatsApp
-      </a>
-      <a class="action" href="tel:+919094946779"><span class="icon" aria-hidden="true">☎</span> Call</a>
-      <a class="action" href="mailto:jagadishthangavel@gmail.com"><span class="icon" aria-hidden="true">✉</span> Email</a>
-      <a class="action" href="https://the-shed-of-jaga.github.io/the-shed-of-jaga-sales-lead/" target="_blank" rel="noopener"><span class="icon" aria-hidden="true">⌂</span> Website</a>
-      <button class="action" id="saveContact" type="button"><span class="icon" aria-hidden="true">＋</span> Save contact</button>
-      <button class="action" id="shareCard" type="button"><span class="icon" aria-hidden="true">↗</span> Share card</button>
-    </div>
-    <div class="toast" id="status" role="status" aria-live="polite"></div>
-    <p class="foot">The Shed of Jaga · Practical apps, made with care</p>
   </main>
 
   <script>
